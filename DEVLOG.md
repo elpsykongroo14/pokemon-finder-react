@@ -302,3 +302,15 @@ The card proxy fails when the card API sends an empty body, and it only allowed 
 R11 was going to port the Black & White design back to the vanilla app. The survey said otherwise: the vanilla app is one page with query-string navigation and none of the pages this design is made of, so a port meant rebuilding about 10,000 lines of UI for a design that already ships here, then making every future change twice. I dropped R11 (D69) and archived the vanilla app instead.
 The catch was the card proxy. It lived inside the vanilla repo and that repo's CD deployed it, so archiving first would have left this app's back end impossible to redeploy. It now has its own repo, moved with its history by git subtree split, plus its first tests (16, through its HTTP contract, with fake KV and rate limiter passed in through env) and a pipeline: tests and a dry run on pull requests, deploy and a production smoke test on main. Its first deploy is also what finally shipped the D68 fixes.
 Order was the lesson of the week. Deploys: switch the old deployer off before the new one on, because zero deployers for a few minutes is harmless and two means the last one wins. Shutdown: screenshots, last commit and tag, delete the site, remove its origin from the CORS list, delete secrets and revoke the token, archive. Each step only removes things nothing left depends on.
+
+11-29-2026: Designing the collection tracker (R12, phase C0)
+
+Started R12, the collection tracker: marking cards as owned and showing
+progress per Pokémon and per set. Unlike favorites, a collection is the only copy
+of its data, so it needs a real back end. I wrote a design doc before any code,
+
+Decisions: a new TypeScript Worker in its own repo with a D1 database, a
+hand-written router, and a capability token instead of accounts. No personal
+data is stored, only a hash of the token. The tradeoff is that a lost code means
+a lost collection. I kept quantities, made card variants a non-goal, and chose
+the set's `total` over `printedTotal` so secret rares can't show "103 of 102".
