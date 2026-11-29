@@ -189,7 +189,29 @@
     align-items: center;
     width: 48%;
     background: var(--surface-ink);
-    clip-path: polygon(var(--plate-cut) 0, 100% 0, 100% 100%, 0 100%);
+    /* the shape: its top edge (the slant is on the left here, on top on
+       phones), then straight down to --plate-reach: the plate's own
+       bottom, unless the hero sets it lower while suggestions show */
+    --plate-top: var(--plate-cut) 0, 100% 0;
+
+    clip-path: polygon(
+      var(--plate-top),
+      100% var(--plate-reach, 100%),
+      0 var(--plate-reach, 100%),
+      0 100%
+    );
+  }
+
+  /* while the search shows suggestions (the listbox only exists then),
+     nothing may cut them off: the hero stops hiding its overflow, rises
+     above the sticky toolbar, and the plate's clip runs on past its
+     bottom (same top edge). Without this the list was cut at the
+     plate's edge and hidden under the toolbar, as if there were none */
+  .library-hero:has([role="listbox"]) {
+    --plate-reach: calc(100% + 100vh);
+
+    z-index: calc(var(--z-sticky) + 1);
+    overflow: visible;
   }
 
   .library-hero__plate-inner {
@@ -345,7 +367,7 @@
       position: relative;
       width: 100%;
       margin-top: calc(var(--space-6) * -1 + var(--space-1));
-      clip-path: polygon(0 var(--space-6), 100% 0, 100% 100%, 0 100%);
+      --plate-top: 0 var(--space-6), 100% 0;
     }
 
     .library-hero__plate-inner {
