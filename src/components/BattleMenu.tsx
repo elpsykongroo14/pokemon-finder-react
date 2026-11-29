@@ -287,16 +287,28 @@ export function BattleMenu({ pokemon, onReroll }: BattleMenuProps) {
   });
   commands.push({
     key: "compare",
-    render: (roving, primary) => (
-      <LinkCommand
-        to={name ? `/compare?a=${name}` : "/compare"}
-        title={COMPARE_LINK_TEXT}
-        hint={COMPARE_COMMAND_HINT}
-        icon="compare"
-        primary={primary}
-        roving={roving}
-      />
-    ),
+    //waits with the others while the next Pokémon loads: compare "it"
+    //only means something once it is here, and one bright row among
+    //dimmed ones looked like the only choice left
+    render: (roving, primary) =>
+      name ? (
+        <LinkCommand
+          to={`/compare?a=${name}`}
+          title={COMPARE_LINK_TEXT}
+          hint={COMPARE_COMMAND_HINT}
+          icon="compare"
+          primary={primary}
+          roving={roving}
+        />
+      ) : (
+        <ButtonCommand
+          title={COMPARE_LINK_TEXT}
+          hint={COMPARE_COMMAND_HINT}
+          icon={<Icon name="compare" size={18} />}
+          primary={primary}
+          roving={roving}
+        />
+      ),
   });
   commands.push({
     key: "team",

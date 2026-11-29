@@ -100,11 +100,19 @@ describe("BattleMenu", () => {
     );
   });
 
-  it("keeps all four rows while there is no Pokémon, the two that need one disabled", () => {
+  it("keeps all four rows while there is no Pokémon, the three that need one waiting", () => {
     renderMenu(null);
 
-    expect(compare()).toHaveAttribute("href", "/compare");
-    expect(reroll()).toBeInTheDocument();
+    //Compare waits too: one bright row among dimmed ones read as the only
+    //choice left
+    expect(
+      screen.queryByRole("link", { name: "Compare" }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Compare" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
+    expect(reroll()).not.toHaveAttribute("aria-disabled");
     //no link to an entry that does not exist yet...
     expect(
       screen.queryByRole("link", { name: "Check its entry" }),
@@ -282,7 +290,7 @@ describe("BattleMenu", () => {
       view.rerender(menu(null));
 
       expect(reroll().tabIndex).toBe(0);
-      expect(compare().tabIndex).toBe(-1);
+      expect(screen.getByRole("button", { name: "Compare" }).tabIndex).toBe(-1);
     });
   });
 });

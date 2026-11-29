@@ -80,13 +80,14 @@ describe("HomePage", () => {
       "Searching the tall grass…",
     );
     expect(screen.queryByTestId("stage")).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Compare" })).toHaveAttribute(
-      "href",
-      "/compare",
+    //the rows that need a Pokémon wait, still on the plate
+    expect(screen.getByRole("button", { name: "Compare" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
     );
     expect(
       screen.getByRole("button", { name: "Look for another" }),
-    ).toBeInTheDocument();
+    ).not.toHaveAttribute("aria-disabled");
   });
 
   it("shows the wild pokemon on the stage with two line greeting", () => {
