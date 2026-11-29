@@ -72,7 +72,13 @@ const TEXT_FILE = /\.(html|js|css|map|json|txt)$/;
 // CSS, a dead theme token). The one raise is for a feature: the empty
 // Compare page's own search for the first Pokémon, which measured
 // 0.01 kB over 97.5 after every honest trim.
-const BUDGET_KB = { js: 97.6, css: 18.4 };
+// Phone usability pass: CSS 18.4 -> 18.5 (measured 18.46 before the last
+// fix). Compare's two sides share a subgrid, so the pickers stand level
+// whatever the names and types. The Library search's suggestions are no
+// longer cut off by the hero. Battle-menu hover is limited to real
+// pointers, so a tapped row does not stay lit. A strict scan found no dead
+// CSS left to trade for it.
+const BUDGET_KB = { js: 97.6, css: 18.5 };
 
 if (!existsSync(DIST)) {
   console.error(`check-dist: no ${DIST}/ folder. Run "npm run build" first.`);

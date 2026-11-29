@@ -63,20 +63,30 @@
   }
 
   .command[data-primary],
-  .command[aria-pressed="true"],
-  .command:hover {
+  .command[aria-pressed="true"] {
     --command-plate: var(--surface-paper);
     --command-ink: var(--surface-ink);
   }
 
-  .command[data-primary]:hover,
-  .command[aria-pressed="true"]:hover {
-    --command-plate: var(--surface-ink);
-    --command-ink: var(--surface-paper);
-  }
+  /* hover only where there is a real pointer: a touch screen keeps
+     :hover on whatever was tapped last, so "Look for another" stayed
+     lit white after the tap, as if it were still selected. :active
+     (below) still answers the press itself */
+  @media (hover: hover) {
+    .command:hover {
+      --command-plate: var(--surface-paper);
+      --command-ink: var(--surface-ink);
+    }
 
-  .command:hover::before {
-    transform: skewX(var(--slant)) translateX(calc(var(--command-nudge) * -1));
+    .command[data-primary]:hover,
+    .command[aria-pressed="true"]:hover {
+      --command-plate: var(--surface-ink);
+      --command-ink: var(--surface-paper);
+    }
+
+    .command:hover::before {
+      transform: skewX(var(--slant)) translateX(calc(var(--command-nudge) * -1));
+    }
   }
 
   .command:active::before {
